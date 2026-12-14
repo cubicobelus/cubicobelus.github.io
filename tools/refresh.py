@@ -6,7 +6,7 @@ when the repo name differs from the id). For each game this reads:
     og:image and its icon link)
   - updated date: the latest commit on the repo's default branch
   - version: the repo's latest release tag, if it has one
-then rewrites the card data in index.html, newest first. If a lookup fails, the
+then rewrites the card data in index.html, in games.json order. If a lookup fails, the
 card keeps its previous value, so one flaky request never blanks a card.
 
 Run: python tools/refresh.py   (set GH_TOKEN or GITHUB_TOKEN to avoid API rate limits)
@@ -75,7 +75,7 @@ def lookup(game, old):
         failed["d"] = failed["img"] = failed["ico"] = e
     try:
         commit = json.loads(get(API + repo + "/commits?per_page=1", api=True))[0]
-        card["u"] = commit["commit"]["committer"]["date"]  # full time, so same-day games sort right
+        card["u"] = commit["commit"]["committer"]["date"]
     except errors as e:
         failed["u"] = e
     try:
@@ -107,7 +107,6 @@ def main():
     missing = [c["id"] for c in cards if not (c.get("d") and c.get("img") and c.get("u"))]
     if missing:
         sys.exit("No data for: %s (check its live page and repo)" % ", ".join(missing))
-    cards.sort(key=lambda c: c["u"], reverse=True)  # stable: ties keep games.json order
 
     body = "const G=[\n" + ",\n".join(json.dumps(c, ensure_ascii=False) for c in cards) + "\n];"
     new = text[:a] + "\n" + body + "\n" + text[b:]
