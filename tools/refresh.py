@@ -2,7 +2,8 @@
 
 games.json is the hand-kept list (id, title, play path; optional "repo"
 when the repo name differs from the id). For each game this reads:
-  - description and screenshot: the og:description and og:image of its live page
+  - description, screenshot and tab icon: from its live page (og:description,
+    og:image and its icon link)
   - updated date: the latest commit on the repo's default branch
   - version: the repo's latest release tag, if it has one
 then rewrites the card data in index.html, newest first. If a lookup fails, the
@@ -16,6 +17,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -46,6 +48,16 @@ def meta(page, prop):
     return None
 
 
+def icon(page, base):
+    """The page's tab icon as a full URL (data: URIs are kept as they are)."""
+    for tag in re.findall(r"<link\b[^>]*>", page, re.I):
+        if re.search(r'rel\s*=\s*["\'](shortcut )?icon["\']', tag, re.I):
+            m = re.search(r'href\s*=\s*"([^"]*)"', tag, re.I) or re.search(r"href\s*=\s*'([^']*)'", tag, re.I)
+            if m:
+                return urllib.parse.urljoin(base, html.unescape(m.group(1)).strip())
+    return None
+
+
 def lookup(game, old):
     card = {k: game[k] for k in ("id", "t", "play")}
     if game.get("repo"):
@@ -58,8 +70,9 @@ def lookup(game, old):
         page = get(SITE + game["play"])
         card["d"] = meta(page, "og:description") or meta(page, "description")
         card["img"] = meta(page, "og:image")
+        card["ico"] = icon(page, SITE + game["play"])
     except errors as e:
-        failed["d"] = failed["img"] = e
+        failed["d"] = failed["img"] = failed["ico"] = e
     try:
         commit = json.loads(get(API + repo + "/commits?per_page=1", api=True))[0]
         card["u"] = commit["commit"]["committer"]["date"]  # full time, so same-day games sort right
@@ -73,7 +86,7 @@ def lookup(game, old):
     except errors as e:
         failed["v"] = e
 
-    for k in ("d", "img", "u"):
+    for k in ("d", "img", "ico", "u"):
         if not card.get(k):
             failed.setdefault(k, "empty")
     for k, e in failed.items():
