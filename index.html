@@ -3,111 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethan's games</title>
+<title>Ethan Holm: projects</title>
+<meta name="description" content="Games and tools by Ethan Holm that run in your browser. Free, no install.">
+<meta property="og:title" content="Projects by Ethan Holm">
+<meta property="og:description" content="Games and tools that run in your browser. Free, no install.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#313338);--bar:light-dark(#f2f3f5,#2b2d31);--card:light-dark(#f2f3f5,#2b2d31);--edge:light-dark(#e3e5e8,#1e1f22);
---ink:light-dark(#060607,#f2f3f5);--soft:light-dark(#4e5058,#b5bac1);--faint:light-dark(#6d6f78,#949ba4);
---link:light-dark(#006ce7,#00a8fc);--chip:light-dark(#e3e5e8,#3f4147);--chipon:#5865f2;--play:#248046}
+--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#111214,#f3f4f6);--soft:light-dark(#4b5058,#aab0b8);--faint:light-dark(#7a7f87,#7f858d);
+--line:light-dark(#e6e7ea,#24262a);--well:light-dark(#f4f5f7,#17181b);--accent:light-dark(#1f4fd8,#7aa2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-header,main,footer{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{padding-block:clamp(28px,5vw,56px) 12px}
-.who{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px}
-.av{width:44px;height:44px;border-radius:50%;background:#5865f2;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
-.who b{color:var(--ink);font-weight:600}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:18px 0 8px;font-weight:800}
-.lead{color:var(--soft);max-width:60ch;margin:0 0 20px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--chip);color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--chipon);color:#fff}
-.filters span{opacity:.7;margin-left:6px;font-size:13px}
-main{padding-block:20px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.e{background:var(--card);border-left:4px solid var(--edge);border-radius:4px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
-.e[hidden]{display:none}
-.prov{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint)}
-.prov img{width:20px;height:20px;border-radius:4px;flex:none}
-.e h2{font-size:17px;line-height:1.3;margin:0;font-weight:600}
-.e p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
-.shot{display:block;margin-top:6px;border-radius:6px;overflow:hidden;aspect-ratio:1200/630;background:var(--edge)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
-.shot:hover img{transform:scale(1.03)}
-.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:13px;color:var(--faint)}
-.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:4px;background:var(--play);color:#fff;font-weight:600;font-size:14px}
-.btn:hover{text-decoration:none;filter:brightness(1.1)}
-.tag{background:var(--chip);color:var(--soft);padding:1px 8px;border-radius:4px}
-.foot .gap{margin-left:auto}
-.also{margin-top:36px}
-.also h3{font-size:13px;color:var(--faint);font-weight:600;margin:0 0 10px}
-.also .e{max-width:560px}
-footer{padding-block:20px 40px;color:var(--faint);font-size:14px;border-top:1px solid var(--edge)}
-@media(prefers-reduced-motion:reduce){.shot img{transition:none}.shot:hover img{transform:none}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(20px,5vw)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
+nav b{font-weight:600}
+nav a{color:var(--soft);font-size:15px}nav a:hover{color:var(--ink)}
+header{padding-block:clamp(40px,7vw,88px) clamp(28px,4vw,48px)}
+h1{font-size:clamp(36px,5.5vw,56px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 14px}
+.lead{color:var(--soft);font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px)}
+.card{display:flex;flex-direction:column}
+.shot{display:block;border-radius:10px;overflow:hidden;aspect-ratio:1200/630;background:var(--well);border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card:hover .shot img{transform:scale(1.025)}
+.title{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.title img{width:22px;height:22px;border-radius:5px;flex:none}
+.card h2{font-size:19px;line-height:1.25;font-weight:600;margin:0}
+.card h2 a:hover{color:var(--accent)}
+.ver{margin-left:auto;font-size:13px;color:var(--faint);white-space:nowrap}
+.card p{margin:0 0 14px;color:var(--soft);font-size:15.5px;line-height:1.55}
+.meta{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+.btn:hover{opacity:.85}
+.link{color:var(--soft);font-weight:500}.link:hover{color:var(--ink)}
+.date{margin-left:auto;color:var(--faint);font-size:13px}
+.also{margin-top:clamp(56px,7vw,88px);padding-top:28px;border-top:1px solid var(--line)}
+.also h3{font-size:14px;font-weight:600;color:var(--faint);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
+.row h2{font-size:19px;font-weight:600;margin:0 0 4px}
+.row p{margin:0;color:var(--soft);max-width:64ch}
+.row .meta{margin:0}
+footer{margin-top:clamp(56px,7vw,88px);padding-block:28px 48px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}.card:hover .shot img{transform:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="who"><div class="av">E</div><div><b>Ethan Holm</b> · cubicobelus on GitHub</div></div>
-  <h1>Games I've made</h1>
-  <p class="lead"><span id="count">11</span> games that run in your browser. Free, no install, and most work on a phone. Click a card to play, or open the code.</p>
-  <div class="filters" id="filters" role="group" aria-label="Filter by genre"></div>
-</header>
-<main>
-  <div class="grid" id="grid"></div>
-  <section class="also">
-    <h3>Also on GitHub</h3>
-    <div class="e">
-      <div class="prov"><span>cubicobelus.github.io</span></div>
-      <h2><a href="https://cubicobelus.github.io/74074Y-Bamboozled-Coding-Guide/" target="_blank" rel="noopener">74074Y Bamboozled VEX V5 Coding Guide</a></h2>
-      <p>A free path from zero coding to competition-level autonomous code for a VEX V5 robot, built from code the team ran in real competition.</p>
-      <div class="foot"><a class="btn" href="https://cubicobelus.github.io/74074Y-Bamboozled-Coding-Guide/" target="_blank" rel="noopener">Read</a><a href="https://github.com/cubicobelus/74074Y-Bamboozled-Coding-Guide" target="_blank" rel="noopener">Code</a><span class="tag">Robotics</span><span class="tag">v1.0</span></div>
-    </div>
-  </section>
-</main>
-<footer>Each game's license is in its repo. More at <a href="https://github.com/cubicobelus" target="_blank" rel="noopener">github.com/cubicobelus</a>.</footer>
+<div class="wrap">
+  <nav><b>Ethan Holm</b><a href="https://github.com/cubicobelus" target="_blank" rel="noopener">GitHub</a></nav>
+  <header>
+    <h1>Projects I've made</h1>
+    <p class="lead">Games and tools that run in your browser. Free, no install, and most work on a phone.</p>
+  </header>
+  <main>
+    <div class="grid" id="grid"></div>
+    <section class="also">
+      <h3>Also</h3>
+      <div class="row">
+        <div>
+          <h2><a href="https://cubicobelus.github.io/74074Y-Bamboozled-Coding-Guide/" target="_blank" rel="noopener">74074Y Bamboozled VEX V5 Coding Guide</a></h2>
+          <p>A free path from zero coding to competition-level autonomous code for a VEX V5 robot, built from code the team ran in real competition.</p>
+        </div>
+        <div class="meta"><a class="btn" href="https://cubicobelus.github.io/74074Y-Bamboozled-Coding-Guide/" target="_blank" rel="noopener">Read</a><a class="link" href="https://github.com/cubicobelus/74074Y-Bamboozled-Coding-Guide" target="_blank" rel="noopener">Code</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Each project's license is in its repo.</span><a href="https://github.com/cubicobelus" target="_blank" rel="noopener">github.com/cubicobelus</a></footer>
+</div>
 <script>
 {
 /*CARDS*/
 const G=[
-{"id": "afterglow", "t": "Afterglow", "play": "afterglow/", "g": ["Puzzle", "Action"], "d": "A puzzle platformer where your past runs come back as echoes. Climb a drowned lighthouse and relight its lamp.", "img": "https://cubicobelus.github.io/afterglow/preview.jpg", "u": "2026-12-14T00:44:20Z"},
-{"id": "nine-realms", "t": "Nine Realms", "play": "nine-realms/", "g": ["Strategy"], "d": "A four-nation conquest game in your browser. Lead red against three bots on a generated island or the classic 9x9 board.", "img": "https://cubicobelus.github.io/nine-realms/preview.jpg", "u": "2026-12-14T00:06:18Z", "v": "v1.0.0"},
-{"id": "trickshot_sandbox", "t": "Trickshot Sandbox", "play": "trickshot_sandbox/", "g": ["Action"], "d": "A free browser FPS: chain slides, bunnyhops, wall bounces and the grapple, then land trickshots for stacking score multipliers. Solo, bots or friends.", "img": "https://cubicobelus.github.io/trickshot_sandbox/preview.jpg", "u": "2026-12-13T23:50:58Z"},
-{"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/gilded_floor.html", "g": ["Simulation"], "d": "A first-person casino tycoon in your browser. Build the floor, play your own games, run the business.", "img": "https://cubicobelus.github.io/gilded-floor/preview.jpg", "u": "2026-12-07T09:07:16Z"},
-{"id": "gridlock", "t": "Gridlock", "play": "gridlock/", "g": ["Puzzle", "Strategy"], "d": "A traffic-routing puzzle: homes and workplaces spawn on the map and you build a limited road network to keep commuters flowing.", "img": "https://cubicobelus.github.io/gridlock/preview.jpg", "u": "2026-12-05T18:30:58Z"},
-{"id": "outgrow", "t": "Outgrow", "play": "outgrow/", "g": ["Strategy"], "d": "A free browser territory game: spread over a generated or real-world map, outbuild your rivals and hold the most land when the clock runs out. Single player against up to 15 bots.", "img": "https://cubicobelus.github.io/outgrow/preview.jpg", "u": "2026-12-05T18:27:24Z"},
-{"id": "planula", "t": "Planula", "play": "planula/", "g": ["Simulation"], "d": "A 2D colony sim in your browser: grow from one coral larva into a living reef city that raises its own island.", "img": "https://cubicobelus.github.io/planula/preview.jpg", "u": "2026-12-05T09:09:13Z"},
-{"id": "minesweeper", "t": "Minesweeper", "play": "minesweeper/", "g": ["Puzzle"], "d": "A minesweeper for the browser with a built-in solver that teaches the rules, shows mine chances and can play for you.", "img": "https://cubicobelus.github.io/minesweeper/docs/screenshot.jpg", "u": "2026-12-05T09:09:12Z", "v": "v1.0.0"},
-{"id": "willow-flats", "t": "Willow Flats", "play": "willow-flats/city_planner.html", "g": ["Simulation"], "d": "A browser city-builder. Zone, power, plumb and grow a settlement into a city.", "img": "https://cubicobelus.github.io/willow-flats/preview.jpg", "u": "2026-12-05T09:09:12Z", "v": "v1.0.0"},
-{"id": "mascot-brawl", "t": "Mascot Brawl", "play": "mascot-brawl/", "g": ["Action"], "d": "A platform fighter in your browser with college football mascots. Knock the other mascot off the stage.", "img": "https://cubicobelus.github.io/mascot-brawl/preview.jpg", "u": "2026-12-05T09:09:12Z"},
-{"id": "blackjack-simulator", "t": "Blackjack Simulator", "play": "blackjack-simulator/blackjack_sim.html", "g": ["Cards"], "d": "Practise blackjack basic strategy and card counting, track a bankroll and test betting systems with fast simulation. Free in your browser.", "img": "https://cubicobelus.github.io/blackjack-simulator/preview.jpg", "u": "2026-12-05T09:09:11Z", "v": "v1.0.0"}
+{"id": "afterglow", "t": "Afterglow", "play": "afterglow/", "d": "A puzzle platformer where your past runs come back as echoes. Climb a drowned lighthouse and relight its lamp.", "img": "https://cubicobelus.github.io/afterglow/preview.jpg", "u": "2026-12-14T00:44:20Z"},
+{"id": "nine-realms", "t": "Nine Realms", "play": "nine-realms/", "d": "A four-nation conquest game in your browser. Lead red against three bots on a generated island or the classic 9x9 board.", "img": "https://cubicobelus.github.io/nine-realms/preview.jpg", "u": "2026-12-14T00:06:18Z", "v": "v1.0.0"},
+{"id": "trickshot_sandbox", "t": "Trickshot Sandbox", "play": "trickshot_sandbox/", "d": "A free browser FPS: chain slides, bunnyhops, wall bounces and the grapple, then land trickshots for stacking score multipliers. Solo, bots or friends.", "img": "https://cubicobelus.github.io/trickshot_sandbox/preview.jpg", "u": "2026-12-13T23:50:58Z"},
+{"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/gilded_floor.html", "d": "A first-person casino tycoon in your browser. Build the floor, play your own games, run the business.", "img": "https://cubicobelus.github.io/gilded-floor/preview.jpg", "u": "2026-12-07T09:07:16Z"},
+{"id": "gridlock", "t": "Gridlock", "play": "gridlock/", "d": "A traffic-routing puzzle: homes and workplaces spawn on the map and you build a limited road network to keep commuters flowing.", "img": "https://cubicobelus.github.io/gridlock/preview.jpg", "u": "2026-12-05T18:30:58Z"},
+{"id": "outgrow", "t": "Outgrow", "play": "outgrow/", "d": "A free browser territory game: spread over a generated or real-world map, outbuild your rivals and hold the most land when the clock runs out. Single player against up to 15 bots.", "img": "https://cubicobelus.github.io/outgrow/preview.jpg", "u": "2026-12-05T18:27:24Z"},
+{"id": "planula", "t": "Planula", "play": "planula/", "d": "A 2D colony sim in your browser: grow from one coral larva into a living reef city that raises its own island.", "img": "https://cubicobelus.github.io/planula/preview.jpg", "u": "2026-12-05T09:09:13Z"},
+{"id": "minesweeper", "t": "Minesweeper", "play": "minesweeper/", "d": "A minesweeper for the browser with a built-in solver that teaches the rules, shows mine chances and can play for you.", "img": "https://cubicobelus.github.io/minesweeper/docs/screenshot.jpg", "u": "2026-12-05T09:09:12Z", "v": "v1.0.0"},
+{"id": "willow-flats", "t": "Willow Flats", "play": "willow-flats/city_planner.html", "d": "A browser city-builder. Zone, power, plumb and grow a settlement into a city.", "img": "https://cubicobelus.github.io/willow-flats/preview.jpg", "u": "2026-12-05T09:09:12Z", "v": "v1.0.0"},
+{"id": "mascot-brawl", "t": "Mascot Brawl", "play": "mascot-brawl/", "d": "A platform fighter in your browser with college football mascots. Knock the other mascot off the stage.", "img": "https://cubicobelus.github.io/mascot-brawl/preview.jpg", "u": "2026-12-05T09:09:12Z"},
+{"id": "blackjack-simulator", "t": "Blackjack Simulator", "play": "blackjack-simulator/blackjack_sim.html", "d": "Practise blackjack basic strategy and card counting, track a bankroll and test betting systems with fast simulation. Free in your browser.", "img": "https://cubicobelus.github.io/blackjack-simulator/preview.jpg", "u": "2026-12-05T09:09:11Z", "v": "v1.0.0"}
 ];
 /*END CARDS*/
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const day=s=>{const[y,m,d]=s.slice(0,10).split('-').map(Number);return M[m-1]+' '+d+', '+y};
-const site='https://cubicobelus.github.io/',gh='https://github.com/cubicobelus/';
-const grid=document.getElementById('grid'),fl=document.getElementById('filters');
-grid.innerHTML=G.map(x=>{const p=site+x.play,o='target="_blank" rel="noopener"';return `<article class="e" data-g="${esc(x.g.join(' '))}">
-<div class="prov"><img src="icon/${esc(x.id)}.svg" alt=""><span>cubicobelus.github.io</span></div>
-<h2><a href="${esc(p)}" ${o}>${esc(x.t)}</a></h2>
+const site='https://cubicobelus.github.io/',gh='https://github.com/cubicobelus/',o='target="_blank" rel="noopener"';
+document.getElementById('grid').innerHTML=G.map(x=>{const p=esc(site+x.play);return `<article class="card">
+<a class="shot" href="${p}" ${o} tabindex="-1" aria-hidden="true"><img src="${esc(x.img)}" alt="" loading="lazy"></a>
+<div class="title"><img src="icon/${esc(x.id)}.svg" alt=""><h2><a href="${p}" ${o}>${esc(x.t)}</a></h2>${x.v?`<span class="ver">${esc(x.v)}</span>`:''}</div>
 <p>${esc(x.d)}</p>
-<a class="shot" href="${esc(p)}" ${o} aria-label="Play ${esc(x.t)}"><img src="${esc(x.img)}" alt="${esc(x.t)} screenshot" loading="lazy"></a>
-<div class="foot"><a class="btn" href="${esc(p)}" ${o}>Play</a><a href="${esc(gh+(x.repo||x.id))}" ${o}>Code</a>${x.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<span class="gap">${x.v?esc(x.v)+' · ':''}Updated ${esc(day(x.u))}</span></div>
+<div class="meta"><a class="btn" href="${p}" ${o}>Play</a><a class="link" href="${esc(gh+(x.repo||x.id))}" ${o}>Code</a><span class="date">Updated ${esc(day(x.u))}</span></div>
 </article>`}).join('');
-const genres=['All',...new Set(G.flatMap(x=>x.g))];
-const count=g=>g==='All'?G.length:G.filter(x=>x.g.includes(g)).length;
-fl.innerHTML=genres.map(g=>`<button type="button" id="f-${esc(g.toLowerCase())}" data-g="${esc(g)}" aria-pressed="false">${esc(g)}<span>${count(g)}</span></button>`).join('');
-const set=g=>{for(const b of fl.children)b.setAttribute('aria-pressed',b.dataset.g===g);for(const c of grid.children)c.hidden=!(g==='All'||c.dataset.g.split(' ').includes(g));try{localStorage.setItem('showcase-genre',g)}catch(e){}};
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.g)});
-let start='All';try{const s=localStorage.getItem('showcase-genre');if(genres.includes(s))start=s}catch(e){}
-set(start);
-document.getElementById('count').textContent=G.length;
 }
 </script>
 </body>

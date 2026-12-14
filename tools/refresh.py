@@ -1,6 +1,6 @@
 """Refresh the game cards in index.html.
 
-games.json is the hand-kept list (id, title, play path, genres; optional "repo"
+games.json is the hand-kept list (id, title, play path; optional "repo"
 when the repo name differs from the id). For each game this reads:
   - description and screenshot: the og:description and og:image of its live page
   - updated date: the latest commit on the repo's default branch
@@ -47,7 +47,7 @@ def meta(page, prop):
 
 
 def lookup(game, old):
-    card = {k: game[k] for k in ("id", "t", "play", "g")}
+    card = {k: game[k] for k in ("id", "t", "play")}
     if game.get("repo"):
         card["repo"] = game["repo"]
     repo = game.get("repo") or game["id"]
