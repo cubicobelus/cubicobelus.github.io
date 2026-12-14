@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan's games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#313338);--bar:light-dark(#f2f3f5,#2b2d31);--card:light-dark(#f2f3f5,#2b2d31);--edge:light-dark(#e3e5e8,#1e1f22);
+--ink:light-dark(#060607,#f2f3f5);--soft:light-dark(#4e5058,#b5bac1);--faint:light-dark(#6d6f78,#949ba4);
+--link:light-dark(#006ce7,#00a8fc);--chip:light-dark(#e3e5e8,#3f4147);--chipon:#5865f2;--play:#248046}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header,main,footer{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{padding-block:clamp(28px,5vw,56px) 12px}
+.who{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px}
+.av{width:44px;height:44px;border-radius:50%;background:#5865f2;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.who b{color:var(--ink);font-weight:600}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:18px 0 8px;font-weight:800}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--chip);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--chipon);color:#fff}
+.filters span{opacity:.7;margin-left:6px;font-size:13px}
+main{padding-block:20px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.e{background:var(--card);border-left:4px solid var(--edge);border-radius:4px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.e[hidden]{display:none}
+.prov{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint)}
+.prov img{width:20px;height:20px;border-radius:4px;flex:none}
+.e h2{font-size:17px;line-height:1.3;margin:0;font-weight:600}
+.e p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.shot{display:block;margin-top:6px;border-radius:6px;overflow:hidden;aspect-ratio:1200/630;background:var(--edge)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.shot:hover img{transform:scale(1.03)}
+.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:13px;color:var(--faint)}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:4px;background:var(--play);color:#fff;font-weight:600;font-size:14px}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.tag{background:var(--chip);color:var(--soft);padding:1px 8px;border-radius:4px}
+.foot .gap{margin-left:auto}
+.also{margin-top:36px}
+.also h3{font-size:13px;color:var(--faint);font-weight:600;margin:0 0 10px}
+.also .e{max-width:560px}
+footer{padding-block:20px 40px;color:var(--faint);font-size:14px;border-top:1px solid var(--edge)}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}.shot:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="who"><div class="av">E</div><div><b>Ethan Holm</b> · cubicobelus on GitHub</div></div>
+  <h1>Games I've made</h1>
+  <p class="lead">Eleven games that run in your browser. Free, no install, and most work on a phone. Click a card to play, or open the code.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by genre"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <section class="also">
+    <h3>Also on GitHub</h3>
+    <div class="e">
+      <div class="prov"><span>cubicobelus.github.io</span></div>
+      <h2><a href="https://cubicobelus.github.io/74074Y-Bamboozled-Coding-Guide/" target="_blank" rel="noopener">74074Y Bamboozled VEX V5 Coding Guide</a></h2>
+      <p>A free path from zero coding to competition-level autonomous code for a VEX V5 robot, built from code the team ran in real competition.</p>
+      <div class="foot"><a class="btn" href="https://cubicobelus.github.io/74074Y-Bamboozled-Coding-Guide/" target="_blank" rel="noopener">Read</a><a href="https://github.com/cubicobelus/74074Y-Bamboozled-Coding-Guide" target="_blank" rel="noopener">Code</a><span class="tag">Robotics</span><span class="tag">v1.0</span></div>
+    </div>
+  </section>
+</main>
+<footer>Each game's license is in its repo. More at <a href="https://github.com/cubicobelus" target="_blank" rel="noopener">github.com/cubicobelus</a>.</footer>
+<script>
+{
+const G=[
+ {id:'nine-realms',t:'Nine Realms',play:'nine-realms/',g:['Strategy'],v:'v1.0.0',u:'2026-12-14',d:'A four-nation conquest game in your browser. Lead red against three bots on a generated island or the classic 9x9 board.'},
+ {id:'trickshot_sandbox',t:'Trickshot Sandbox',play:'trickshot_sandbox/',g:['Action'],v:'2026.12.13',u:'2026-12-13',d:'A free browser FPS: chain slides, bunnyhops, wall bounces and the grapple, then land trickshots for stacking score multipliers. Solo, bots or friends.'},
+ {id:'afterglow',t:'Afterglow',play:'afterglow/',g:['Puzzle','Action'],u:'2026-12-09',d:'A puzzle platformer where your past runs come back as echoes. Climb a drowned lighthouse and relight its lamp.'},
+ {id:'gilded-floor',t:'Gilded Floor',play:'gilded-floor/gilded_floor.html',g:['Simulation'],u:'2026-12-07',d:'A first-person casino tycoon in your browser. Build the floor, play your own games, run the business.'},
+ {id:'minesweeper',t:'Minesweeper',play:'minesweeper/',g:['Puzzle'],v:'v1.0.0',u:'2026-12-07',d:'A minesweeper for the browser with a built-in solver that teaches the rules, shows mine chances and can play for you.'},
+ {id:'outgrow',t:'Outgrow',play:'outgrow/',g:['Strategy'],u:'2026-12-06',d:'A free browser territory game: spread over a generated or real-world map, outbuild your rivals and hold the most land when the clock runs out. Single player against up to 15 bots.'},
+ {id:'gridlock',t:'Gridlock',play:'gridlock/',repo:'gridlock',g:['Puzzle','Strategy'],u:'2026-12-06',d:'A traffic-routing puzzle: homes and workplaces spawn on the map and you build a limited road network to keep commuters flowing.'},
+ {id:'planula',t:'Planula',play:'planula/',g:['Simulation'],u:'2026-12-05',d:'A 2D colony sim in your browser: grow from one coral larva into a living reef city that raises its own island.'},
+ {id:'willow-flats',t:'Willow Flats',play:'willow-flats/city_planner.html',g:['Simulation'],v:'v1.0.0',u:'2026-12-05',d:'A browser city-builder. Zone, power, plumb and grow a settlement into a city.'},
+ {id:'blackjack-simulator',t:'Blackjack Simulator',play:'blackjack-simulator/blackjack_sim.html',g:['Cards'],v:'v1.0.0',u:'2026-12-05',d:'Practise blackjack basic strategy and card counting, track a bankroll and test betting systems with fast simulation.'},
+ {id:'mascot-brawl',t:'Mascot Brawl',play:'mascot-brawl/',g:['Action'],u:'2026-12-05',d:'A platform fighter in your browser with college football mascots. Knock the other mascot off the stage.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return M[m-1]+' '+d+', '+y};
+const site='https://cubicobelus.github.io/',gh='https://github.com/cubicobelus/';
+const grid=document.getElementById('grid'),fl=document.getElementById('filters');
+grid.innerHTML=G.map(x=>{const p=site+x.play,o='target="_blank" rel="noopener"';return `<article class="e" data-g="${esc(x.g.join(' '))}">
+<div class="prov"><img src="icon/${esc(x.id)}.svg" alt=""><span>cubicobelus.github.io</span></div>
+<h2><a href="${esc(p)}" ${o}>${esc(x.t)}</a></h2>
+<p>${esc(x.d)}</p>
+<a class="shot" href="${esc(p)}" ${o} aria-label="Play ${esc(x.t)}"><img src="img/${esc(x.id)}.jpg" alt="${esc(x.t)} screenshot" loading="lazy"></a>
+<div class="foot"><a class="btn" href="${esc(p)}" ${o}>Play</a><a href="${esc(gh+(x.repo||x.id))}" ${o}>Code</a>${x.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<span class="gap">${x.v?esc(x.v)+' · ':''}Updated ${esc(day(x.u))}</span></div>
+</article>`}).join('');
+const genres=['All',...new Set(G.flatMap(x=>x.g))];
+const count=g=>g==='All'?G.length:G.filter(x=>x.g.includes(g)).length;
+fl.innerHTML=genres.map(g=>`<button type="button" id="f-${esc(g.toLowerCase())}" data-g="${esc(g)}" aria-pressed="false">${esc(g)}<span>${count(g)}</span></button>`).join('');
+const set=g=>{for(const b of fl.children)b.setAttribute('aria-pressed',b.dataset.g===g);for(const c of grid.children)c.hidden=!(g==='All'||c.dataset.g.split(' ').includes(g));try{localStorage.setItem('showcase-genre',g)}catch(e){}};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.g)});
+let start='All';try{const s=localStorage.getItem('showcase-genre');if(genres.includes(s))start=s}catch(e){}
+set(start);
+}
+</script>
+</body>
+</html>
