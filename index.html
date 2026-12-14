@@ -55,7 +55,7 @@ footer{padding-block:20px 40px;color:var(--faint);font-size:14px;border-top:1px 
 <header>
   <div class="who"><div class="av">E</div><div><b>Ethan Holm</b> · cubicobelus on GitHub</div></div>
   <h1>Games I've made</h1>
-  <p class="lead">Eleven games that run in your browser. Free, no install, and most work on a phone. Click a card to play, or open the code.</p>
+  <p class="lead"><span id="count">11</span> games that run in your browser. Free, no install, and most work on a phone. Click a card to play, or open the code.</p>
   <div class="filters" id="filters" role="group" aria-label="Filter by genre"></div>
 </header>
 <main>
@@ -73,29 +73,31 @@ footer{padding-block:20px 40px;color:var(--faint);font-size:14px;border-top:1px 
 <footer>Each game's license is in its repo. More at <a href="https://github.com/cubicobelus" target="_blank" rel="noopener">github.com/cubicobelus</a>.</footer>
 <script>
 {
+/*CARDS*/
 const G=[
- {id:'nine-realms',t:'Nine Realms',play:'nine-realms/',g:['Strategy'],v:'v1.0.0',u:'2026-12-14',d:'A four-nation conquest game in your browser. Lead red against three bots on a generated island or the classic 9x9 board.'},
- {id:'trickshot_sandbox',t:'Trickshot Sandbox',play:'trickshot_sandbox/',g:['Action'],v:'2026.12.13',u:'2026-12-13',d:'A free browser FPS: chain slides, bunnyhops, wall bounces and the grapple, then land trickshots for stacking score multipliers. Solo, bots or friends.'},
- {id:'afterglow',t:'Afterglow',play:'afterglow/',g:['Puzzle','Action'],u:'2026-12-09',d:'A puzzle platformer where your past runs come back as echoes. Climb a drowned lighthouse and relight its lamp.'},
- {id:'gilded-floor',t:'Gilded Floor',play:'gilded-floor/gilded_floor.html',g:['Simulation'],u:'2026-12-07',d:'A first-person casino tycoon in your browser. Build the floor, play your own games, run the business.'},
- {id:'minesweeper',t:'Minesweeper',play:'minesweeper/',g:['Puzzle'],v:'v1.0.0',u:'2026-12-07',d:'A minesweeper for the browser with a built-in solver that teaches the rules, shows mine chances and can play for you.'},
- {id:'outgrow',t:'Outgrow',play:'outgrow/',g:['Strategy'],u:'2026-12-06',d:'A free browser territory game: spread over a generated or real-world map, outbuild your rivals and hold the most land when the clock runs out. Single player against up to 15 bots.'},
- {id:'gridlock',t:'Gridlock',play:'gridlock/',repo:'gridlock',g:['Puzzle','Strategy'],u:'2026-12-06',d:'A traffic-routing puzzle: homes and workplaces spawn on the map and you build a limited road network to keep commuters flowing.'},
- {id:'planula',t:'Planula',play:'planula/',g:['Simulation'],u:'2026-12-05',d:'A 2D colony sim in your browser: grow from one coral larva into a living reef city that raises its own island.'},
- {id:'willow-flats',t:'Willow Flats',play:'willow-flats/city_planner.html',g:['Simulation'],v:'v1.0.0',u:'2026-12-05',d:'A browser city-builder. Zone, power, plumb and grow a settlement into a city.'},
- {id:'blackjack-simulator',t:'Blackjack Simulator',play:'blackjack-simulator/blackjack_sim.html',g:['Cards'],v:'v1.0.0',u:'2026-12-05',d:'Practise blackjack basic strategy and card counting, track a bankroll and test betting systems with fast simulation.'},
- {id:'mascot-brawl',t:'Mascot Brawl',play:'mascot-brawl/',g:['Action'],u:'2026-12-05',d:'A platform fighter in your browser with college football mascots. Knock the other mascot off the stage.'}
+{"id": "afterglow", "t": "Afterglow", "play": "afterglow/", "g": ["Puzzle", "Action"], "d": "A puzzle platformer where your past runs come back as echoes. Climb a drowned lighthouse and relight its lamp.", "img": "https://cubicobelus.github.io/afterglow/preview.jpg", "u": "2026-12-14T00:44:20Z"},
+{"id": "nine-realms", "t": "Nine Realms", "play": "nine-realms/", "g": ["Strategy"], "d": "A four-nation conquest game in your browser. Lead red against three bots on a generated island or the classic 9x9 board.", "img": "https://cubicobelus.github.io/nine-realms/preview.jpg", "u": "2026-12-14T00:06:18Z", "v": "v1.0.0"},
+{"id": "trickshot_sandbox", "t": "Trickshot Sandbox", "play": "trickshot_sandbox/", "g": ["Action"], "d": "A free browser FPS: chain slides, bunnyhops, wall bounces and the grapple, then land trickshots for stacking score multipliers. Solo, bots or friends.", "img": "https://cubicobelus.github.io/trickshot_sandbox/preview.jpg", "u": "2026-12-13T23:50:58Z"},
+{"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/gilded_floor.html", "g": ["Simulation"], "d": "A first-person casino tycoon in your browser. Build the floor, play your own games, run the business.", "img": "https://cubicobelus.github.io/gilded-floor/preview.jpg", "u": "2026-12-07T09:07:16Z"},
+{"id": "gridlock", "t": "Gridlock", "play": "gridlock/", "g": ["Puzzle", "Strategy"], "d": "A traffic-routing puzzle: homes and workplaces spawn on the map and you build a limited road network to keep commuters flowing.", "img": "https://cubicobelus.github.io/gridlock/preview.jpg", "u": "2026-12-05T18:30:58Z"},
+{"id": "outgrow", "t": "Outgrow", "play": "outgrow/", "g": ["Strategy"], "d": "A free browser territory game: spread over a generated or real-world map, outbuild your rivals and hold the most land when the clock runs out. Single player against up to 15 bots.", "img": "https://cubicobelus.github.io/outgrow/preview.jpg", "u": "2026-12-05T18:27:24Z"},
+{"id": "planula", "t": "Planula", "play": "planula/", "g": ["Simulation"], "d": "A 2D colony sim in your browser: grow from one coral larva into a living reef city that raises its own island.", "img": "https://cubicobelus.github.io/planula/preview.jpg", "u": "2026-12-05T09:09:13Z"},
+{"id": "minesweeper", "t": "Minesweeper", "play": "minesweeper/", "g": ["Puzzle"], "d": "A minesweeper for the browser with a built-in solver that teaches the rules, shows mine chances and can play for you.", "img": "https://cubicobelus.github.io/minesweeper/docs/screenshot.jpg", "u": "2026-12-05T09:09:12Z", "v": "v1.0.0"},
+{"id": "willow-flats", "t": "Willow Flats", "play": "willow-flats/city_planner.html", "g": ["Simulation"], "d": "A browser city-builder. Zone, power, plumb and grow a settlement into a city.", "img": "https://cubicobelus.github.io/willow-flats/preview.jpg", "u": "2026-12-05T09:09:12Z", "v": "v1.0.0"},
+{"id": "mascot-brawl", "t": "Mascot Brawl", "play": "mascot-brawl/", "g": ["Action"], "d": "A platform fighter in your browser with college football mascots. Knock the other mascot off the stage.", "img": "https://cubicobelus.github.io/mascot-brawl/preview.jpg", "u": "2026-12-05T09:09:12Z"},
+{"id": "blackjack-simulator", "t": "Blackjack Simulator", "play": "blackjack-simulator/blackjack_sim.html", "g": ["Cards"], "d": "Practise blackjack basic strategy and card counting, track a bankroll and test betting systems with fast simulation. Free in your browser.", "img": "https://cubicobelus.github.io/blackjack-simulator/preview.jpg", "u": "2026-12-05T09:09:11Z", "v": "v1.0.0"}
 ];
+/*END CARDS*/
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const day=s=>{const[y,m,d]=s.split('-').map(Number);return M[m-1]+' '+d+', '+y};
+const day=s=>{const[y,m,d]=s.slice(0,10).split('-').map(Number);return M[m-1]+' '+d+', '+y};
 const site='https://cubicobelus.github.io/',gh='https://github.com/cubicobelus/';
 const grid=document.getElementById('grid'),fl=document.getElementById('filters');
 grid.innerHTML=G.map(x=>{const p=site+x.play,o='target="_blank" rel="noopener"';return `<article class="e" data-g="${esc(x.g.join(' '))}">
 <div class="prov"><img src="icon/${esc(x.id)}.svg" alt=""><span>cubicobelus.github.io</span></div>
 <h2><a href="${esc(p)}" ${o}>${esc(x.t)}</a></h2>
 <p>${esc(x.d)}</p>
-<a class="shot" href="${esc(p)}" ${o} aria-label="Play ${esc(x.t)}"><img src="img/${esc(x.id)}.jpg" alt="${esc(x.t)} screenshot" loading="lazy"></a>
+<a class="shot" href="${esc(p)}" ${o} aria-label="Play ${esc(x.t)}"><img src="${esc(x.img)}" alt="${esc(x.t)} screenshot" loading="lazy"></a>
 <div class="foot"><a class="btn" href="${esc(p)}" ${o}>Play</a><a href="${esc(gh+(x.repo||x.id))}" ${o}>Code</a>${x.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<span class="gap">${x.v?esc(x.v)+' · ':''}Updated ${esc(day(x.u))}</span></div>
 </article>`}).join('');
 const genres=['All',...new Set(G.flatMap(x=>x.g))];
@@ -105,6 +107,7 @@ const set=g=>{for(const b of fl.children)b.setAttribute('aria-pressed',b.dataset
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.g)});
 let start='All';try{const s=localStorage.getItem('showcase-genre');if(genres.includes(s))start=s}catch(e){}
 set(start);
+document.getElementById('count').textContent=G.length;
 }
 </script>
 </body>

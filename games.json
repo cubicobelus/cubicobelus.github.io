@@ -1,0 +1,13 @@
+[
+  {"id": "nine-realms", "t": "Nine Realms", "play": "nine-realms/", "g": ["Strategy"]},
+  {"id": "trickshot_sandbox", "t": "Trickshot Sandbox", "play": "trickshot_sandbox/", "g": ["Action"]},
+  {"id": "afterglow", "t": "Afterglow", "play": "afterglow/", "g": ["Puzzle", "Action"]},
+  {"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/gilded_floor.html", "g": ["Simulation"]},
+  {"id": "minesweeper", "t": "Minesweeper", "play": "minesweeper/", "g": ["Puzzle"]},
+  {"id": "outgrow", "t": "Outgrow", "play": "outgrow/", "g": ["Strategy"]},
+  {"id": "gridlock", "t": "Gridlock", "play": "gridlock/", "g": ["Puzzle", "Strategy"]},
+  {"id": "planula", "t": "Planula", "play": "planula/", "g": ["Simulation"]},
+  {"id": "willow-flats", "t": "Willow Flats", "play": "willow-flats/city_planner.html", "g": ["Simulation"]},
+  {"id": "blackjack-simulator", "t": "Blackjack Simulator", "play": "blackjack-simulator/blackjack_sim.html", "g": ["Cards"]},
+  {"id": "mascot-brawl", "t": "Mascot Brawl", "play": "mascot-brawl/", "g": ["Action"]}
+]
