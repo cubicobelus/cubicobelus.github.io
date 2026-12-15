@@ -1,13 +1,13 @@
 [
   {"id": "afterglow", "t": "Afterglow", "play": "afterglow/"},
   {"id": "trickshot_sandbox", "t": "Trickshot Sandbox", "play": "trickshot_sandbox/"},
-  {"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/gilded_floor.html"},
+  {"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/"},
   {"id": "outgrow", "t": "Outgrow", "play": "outgrow/"},
   {"id": "planula", "t": "Planula", "play": "planula/"},
   {"id": "gridlock", "t": "Gridlock", "play": "gridlock/"},
-  {"id": "willow-flats", "t": "Willow Flats", "play": "willow-flats/city_planner.html"},
+  {"id": "willow-flats", "t": "Willow Flats", "play": "willow-flats/"},
   {"id": "nine-realms", "t": "Nine Realms", "play": "nine-realms/"},
   {"id": "minesweeper", "t": "Minesweeper", "play": "minesweeper/"},
-  {"id": "blackjack-simulator", "t": "Blackjack Simulator", "play": "blackjack-simulator/blackjack_sim.html"},
+  {"id": "blackjack-simulator", "t": "Blackjack Simulator", "play": "blackjack-simulator/"},
   {"id": "mascot-brawl", "t": "Mascot Brawl", "play": "mascot-brawl/"}
 ]
