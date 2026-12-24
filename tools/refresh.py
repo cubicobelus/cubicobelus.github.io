@@ -1,7 +1,10 @@
 """Refresh the game cards in index.html.
 
 games.json is the hand-kept list (id, title, play path; optional "repo"
-when the repo name differs from the id). For each game this reads:
+when the repo name differs from the id, "btn" for a button that shouldn't say
+Play, "ico" for an icon path when the live page has no icon link, "img" for a
+picture kept in this repo). For each
+game this reads:
   - description, screenshot and tab icon: from its live page (og:description,
     og:image and its icon link)
   - updated date: the latest commit on the repo's default branch
@@ -62,6 +65,8 @@ def lookup(game, old):
     card = {k: game[k] for k in ("id", "t", "play")}
     if game.get("repo"):
         card["repo"] = game["repo"]
+    if game.get("btn"):
+        card["btn"] = game["btn"]
     repo = game.get("repo") or game["id"]
     failed = {}  # field -> error; those fields keep their old value
     errors = (urllib.error.URLError, OSError, ValueError, KeyError, IndexError)
@@ -69,8 +74,8 @@ def lookup(game, old):
     try:
         page = get(SITE + game["play"])
         card["d"] = meta(page, "og:description") or meta(page, "description")
-        card["img"] = meta(page, "og:image")
-        card["ico"] = icon(page, SITE + game["play"])
+        card["img"] = game.get("img") or meta(page, "og:image")
+        card["ico"] = SITE + game["ico"] if game.get("ico") else icon(page, SITE + game["play"])
     except errors as e:
         failed["d"] = failed["img"] = failed["ico"] = e
     try:

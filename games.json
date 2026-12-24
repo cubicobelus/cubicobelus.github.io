@@ -1,4 +1,5 @@
 [
+  {"id": "vex-skill-analyzer", "t": "VEX Skill Analyzer", "play": "vex-skill-analyzer/", "btn": "Open", "img": "images/vex-skill-analyzer.jpg", "ico": "vex-skill-analyzer/v3/app/icon.svg"},
   {"id": "afterglow", "t": "Afterglow", "play": "afterglow/"},
   {"id": "trickshot_sandbox", "t": "Trickshot Sandbox", "play": "trickshot_sandbox/"},
   {"id": "gilded-floor", "t": "Gilded Floor", "play": "gilded-floor/"},
